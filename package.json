@@ -4,24 +4,25 @@
   "description": "API testing with a simple integration between JestJS and PactumJS.",
   "main": "index.js",
   "devDependencies": {
+    "@faker-js/faker": "^9.9.0",
     "@types/jest": "^30.0.0",
     "@typescript-eslint/eslint-plugin": "^7.13.1",
     "@typescript-eslint/parser": "^7.13.1",
+    "dotenv": "^16.6.1",
+    "eslint": "^8.56.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-prettier": "^5.1.3",
-    "prettier": "^3.8.1",
-    "rimraf": "^6.1.3",
-    "mkdirp": "^3.0.1",
-    "eslint": "^8.56.0",
+    "http-status-codes": "^2.2.0",
     "jest": "^30.3.0",
     "jest-html-reporters": "^3.1.7",
+    "mkdirp": "^3.0.1",
     "pactum": "^3.9.1",
+    "prettier": "^3.8.1",
+    "rimraf": "^6.1.3",
     "ts-jest": "^29.4.9",
-    "typescript": "^6.0.2",
-    "@faker-js/faker": "^9.9.0",
-    "http-status-codes": "^2.2.0"
+    "typescript": "^6.0.2"
   },
   "scripts": {
     "clean": "rimraf ./output && mkdirp ./output",
@@ -29,7 +30,8 @@
     "verify": "prettier --check \"**/**.[jt]s?(x)\"",
     "eslint": "eslint \"**/**.[jt]s?(x)\" -o output/eslint.html -f html",
     "scenario": "jest serve_rest.spec.ts --config ./jest.config.js",
-    "test": "jest --config ./jest.config.js",
+    "test": "jest --config ./jest.config.js --runInBand",
+    "test:brands": "jest --config ./jest.config.js --runInBand tests/brands.spec.js",
     "ci": "npm run clean && npm run format && npm run verify && npm run eslint && npm run test"
   },
   "repository": {

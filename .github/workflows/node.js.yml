@@ -14,13 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v5.0.0
-    - name: Use Node.js 21
+    - name: Use Node.js 22
       uses: actions/setup-node@v5.0.0
       with:
         node-version: 22
         cache: 'npm'
     - run: npm install      
     - run: npm test
+      env:
+        API_TOKEN: ${{ secrets.API_TOKEN }}
 
   sonarcloud:
     name: Run SonarCloud

@@ -1,7 +1,11 @@
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
-  testMatch: ['**/test/**/*.[jt]s?(x)'],
+  setupFiles: ['<rootDir>/jest.setup.env.js'],
+  testMatch: [
+    '**/test/**/*.[jt]s?(x)',
+    '**/tests/**/*.spec.js',
+  ],
   verbose: true,
   testTimeout: 30000,
   reporters: [
